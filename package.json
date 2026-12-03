@@ -2,10 +2,14 @@
   "name": "educlinic-root",
   "private": true,
   "scripts": {
+    "install:all": "pnpm -C admin-portal install && pnpm -C chat-app install && pnpm -C client install && pnpm -C server install",
     "dev": "concurrently \"pnpm -C client dev\" \"pnpm -C admin-portal dev\" \"pnpm -C chat-app dev\"",
+    "dev:all": "concurrently --kill-others-on-fail --names \"client,admin-portal,chat-app,server\" \"pnpm -C client dev\" \"pnpm -C admin-portal dev\" \"pnpm -C chat-app dev\" \"pnpm -C server dev\"",
     "format": "prettier --write .",
     "lint": "pnpm -C client lint && pnpm -C server lint && pnpm -C admin-portal lint",
-    "lint:root": "eslint ."
+    "lint:fix": "pnpm -C client lint --fix && pnpm -C server lint:fix && pnpm -C admin-portal lint --fix && pnpm -C chat-app lint --fix",
+    "lint:root": "eslint .",
+    "prisma:generate": "pnpm -C server exec prisma generate"
   },
   "devDependencies": {
     "concurrently": "^9.2.1",
